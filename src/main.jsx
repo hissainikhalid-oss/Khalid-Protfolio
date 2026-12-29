@@ -52,13 +52,16 @@ function LoopingProjectVideo({src}) {
   fadingRef.current = true;
   next.currentTime = 0;
   const playback = next.play();
-  if (playback && typeof playback.catch === 'function') {
-   playback.catch(() => {
+  if (playback && typeof playback.then === 'function') {
+   playback.then(() => {
+    setFading(true);
+   }).catch(() => {
     fadingRef.current = false;
     setFading(false);
    });
+  } else {
+   setFading(true);
   }
-  setFading(true);
  };
 
  const finishCrossfade = (incomingIndex) => {
