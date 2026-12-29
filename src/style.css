@@ -575,6 +575,18 @@ a {
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  opacity: 0;
+  transition: opacity 700ms linear;
+  pointer-events: none;
+}
+
+.project-cover-video.is-active,
+.project-cover-video.is-fading-in {
+  opacity: 1;
+}
+
+.project-cover-video.is-fading-out {
+  opacity: 0;
 }
 
 /* Video-backed project visuals use the video as the complete background. */
