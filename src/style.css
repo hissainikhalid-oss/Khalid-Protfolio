@@ -570,10 +570,29 @@ a {
 .project-cover-video {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   z-index: 0;
+}
+
+/* Video-backed project visuals use the video as the complete background. */
+.project-visual.has-video,
+.wide-visual.has-video {
+  background: #080d19;
+}
+
+.project-visual.has-video::before,
+.wide-visual.has-video::before {
+  display: none;
+}
+
+.project-visual.has-video .project-glyph,
+.wide-visual.has-video .project-glyph,
+.project-visual.has-video .project-number,
+.wide-visual.has-video > div:last-child {
+  display: none;
 }
 
 .project-number,
