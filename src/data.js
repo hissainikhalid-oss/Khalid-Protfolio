@@ -84,6 +84,7 @@ export const skills = [
 export const projects = [
   {
     id: 'fraudshield',
+    video: '/projects/fraudshield-ai.mp4',
     number: '01',
     name: 'FraudShield AI',
     label: 'FINTECH / MACHINE LEARNING',
@@ -137,6 +138,7 @@ export const projects = [
 
   {
     id: 'ai-code',
+    video: '/projects/cloud-ai-code-studio.mp4',
     number: '02',
     name: 'Cloud AI Code Studio',
     label: 'GENERATIVE AI / FULL STACK',
@@ -190,6 +192,7 @@ export const projects = [
 
   {
     id: 'edupredict',
+    video: '/projects/edupredict-ai.mp4',
     number: '03',
     name: 'EduPredict AI',
     label: 'EDTECH / PREDICTIVE AI',
@@ -241,6 +244,7 @@ export const projects = [
 
   {
     id: 'supply-chain',
+    video: '/projects/supply-chain-risk-predictor.mp4',
     number: '04',
     name: 'Supply Chain Risk Predictor',
     label: 'LOGISTICS / APPLIED ML',
@@ -293,6 +297,7 @@ export const projects = [
 
   {
     id: 'churn',
+    video: '/projects/customer-churn-predictor.mp4',
     number: '05',
     name: 'Customer Churn Predictor',
     label: 'BUSINESS ANALYTICS / ML',
@@ -344,6 +349,7 @@ export const projects = [
 
   {
     id: 'metricmind',
+    video: '/projects/metricmind.mp4',
     number: '06',
     name: 'MetricMind',
     label: 'BUSINESS INTELLIGENCE / SEMANTIC BI',
