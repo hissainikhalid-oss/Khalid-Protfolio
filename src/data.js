@@ -340,6 +340,62 @@ export const projects = [
 
     github: '',
     demo: 'https://customer-churn-project-59zk.onrender.com/',
+  },,
+
+  {
+    id: 'metricmind',
+    number: '06',
+    name: 'MetricMind',
+    label: 'BUSINESS INTELLIGENCE / SEMANTIC BI',
+
+    image: '',
+    tone: 'cyan',
+    status: 'Deployed',
+
+    description:
+      'A governed Semantic BI Engine that turns natural-language business questions into transparent, metric-driven analytics.',
+
+    long:
+      'MetricMind is a business intelligence platform built around a governed semantic layer. It resolves natural-language questions into approved business metrics and dimensions, executes queries, and presents results through interactive dashboards with query transparency and audit metadata.',
+
+    challenge:
+      'Make business analytics more accessible while maintaining consistent metric definitions, controlled queries and traceability.',
+
+    contribution:
+      'Developed the semantic layer, rule-based intent and metric resolution, query execution workflow, FastAPI backend, dashboard integration and audit logging.',
+
+    stack: [
+      'Python',
+      'FastAPI',
+      'SQLite',
+      'SQLAlchemy',
+      'Pandas',
+      'JavaScript',
+      'Chart.js',
+    ],
+
+    features: [
+      'Natural-language Ask MetricMind interface',
+      'Governed metrics and semantic definitions',
+      'Executive KPI dashboard',
+      'Regional analytics',
+      'Root-cause margin analysis',
+      'Query transparency and audit log',
+    ],
+
+    metrics: [
+      {
+        label: 'Query resolution',
+        value: 'Rule-based',
+      },
+      {
+        label: 'Architecture',
+        value: 'Semantic BI',
+      },
+    ],
+
+    github: '',
+    demo: 'https://metricmind-1-22km.onrender.com/',
   },
 ];
 
