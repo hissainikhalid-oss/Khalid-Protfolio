@@ -439,6 +439,36 @@ export const experiences = [
 
 export const certificates = [
   {
+    id: 'degree-be-cse',
+    title: 'B.E. in Computer Science & Engineering',
+    issuer: 'K.C.T. Engineering College',
+    date: '2026',
+    category: 'Education',
+    credential: '',
+    file: '',
+  },
+
+  {
+    id: 'axlero-internship',
+    title: 'Data Analyst Internship',
+    issuer: 'Axlero Solutions',
+    date: '2026',
+    category: 'Internship',
+    credential: '',
+    file: '',
+  },
+
+  {
+    id: 'era-aiml-internship',
+    title: 'AI/ML Engineering Internship',
+    issuer: 'ERA Foundation / COMED KARES Innovation Hub',
+    date: '2026',
+    category: 'Internship',
+    credential: '',
+    file: '',
+  },
+
+  {
     id: 'sql-101',
     title: 'SQL and Relational Databases 101',
     issuer: 'Cognitive Class',
