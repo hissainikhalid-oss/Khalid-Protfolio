@@ -2710,3 +2710,68 @@ a.contact-method:hover {
   .project-card:hover, .portrait-halo { animation: none !important; }
   .scroll-progress > span { transition: none !important; }
 }
+
+
+/* =========================================================
+   28. VISIBLE INTERACTION PASS
+   ========================================================= */
+
+/* Keep the spotlight in the page background so it is visible but never blocks UI. */
+.site {
+  background:
+    radial-gradient(520px circle at var(--pointer-x, 50vw) var(--pointer-y, 35vh), #087fff30, transparent 72%),
+    radial-gradient(ellipse 760px 500px at 88% 3%, #123d7950, transparent 72%),
+    radial-gradient(ellipse 640px 500px at 0% 48%, #062b4b30, transparent 70%),
+    #070d19;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .neon-portrait-stage {
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .16s ease-out;
+    transform-style: preserve-3d;
+  }
+  .portrait-frame {
+    transform: translate3d(calc(var(--float-x, 0px) * .45), calc(var(--float-y, 0px) * .45), 18px) rotateY(-5deg) rotateX(1deg);
+    transition: transform .18s ease-out;
+  }
+  .tech-float {
+    translate: calc(var(--float-x, 0px) * var(--float-depth, .8)) calc(var(--float-y, 0px) * var(--float-depth, .8));
+    transition: translate .18s ease-out, box-shadow .25s ease, border-color .25s ease;
+  }
+  .tech-python { --float-depth: .75; }
+  .tech-django { --float-depth: -0.65; }
+  .tech-ml { --float-depth: .95; }
+  .tech-data { --float-depth: -0.8; }
+}
+
+/* Make the progress indicator readable at a glance. */
+.scroll-progress { height: 4px; background: #071426; }
+.scroll-progress > span {
+  background: linear-gradient(90deg, #087dff, #16d8ff 65%, #e5fbff);
+  box-shadow: 0 0 8px #16c8ff, 0 0 20px #087fffaa;
+}
+
+/* A crisp animated outline is more visible than a shadow-only hover change. */
+.project-card {
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.project-card:hover {
+  border-color: #35caff;
+  box-shadow: 0 16px 44px #001b3caa, 0 0 0 1px #35caffaa, 0 0 26px #0aaeff55;
+  animation: card-edge-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes card-edge-glow {
+  from { box-shadow: 0 16px 44px #001b3caa, 0 0 0 1px #35caff77, 0 0 15px #0aaeff33; }
+  to { box-shadow: 0 18px 48px #001b3cbb, 0 0 0 2px #35caffdd, 0 0 32px #0aaeff77; }
+}
+.portrait-halo {
+  animation: portrait-halo-breathe 4.8s ease-in-out infinite;
+}
+@keyframes portrait-halo-breathe {
+  0%, 100% { opacity: .45; scale: .9; filter: blur(22px); }
+  50% { opacity: 1; scale: 1.13; filter: blur(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-portrait-stage, .portrait-frame, .tech-float { transform: none !important; translate: none !important; transition: none !important; }
+  .portrait-halo { animation: none !important; }
+}
