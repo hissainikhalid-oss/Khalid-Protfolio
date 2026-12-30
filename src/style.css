@@ -595,6 +595,23 @@ a {
   background: #080d19;
 }
 
+/* Project-card videos must preserve their embedded titles in the compact preview. */
+.project-visual.has-video .project-cover-video {
+  object-fit: contain;
+  object-position: center center;
+  background: #080d19;
+}
+
+/* Customer Churn footage has extra headroom at the opening; trim it slightly. */
+.project-visual.project-churn .project-cover-video {
+  width: 112%;
+  height: 112%;
+  left: -6%;
+  top: -6%;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .project-visual.has-video::before,
 .wide-visual.has-video::before {
   display: none;
