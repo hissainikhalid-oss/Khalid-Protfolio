@@ -132,7 +132,7 @@ export const projects = [
       },
     ],
 
-    github: '',
+    github: 'https://github.com/hissainikhalid-oss/FraudShield',
     demo: 'https://fraudshield-aid3.onrender.com/',
   },
 
@@ -186,8 +186,8 @@ export const projects = [
       },
     ],
 
-    github: '',
-    demo: '',
+    github: 'https://github.com/hissainikhalid-oss/cloud-ai-code-execution-',
+    demo: 'https://cloud-ai-code-execution-frontend.onrender.com/',
   },
 
   {
@@ -199,7 +199,7 @@ export const projects = [
 
     image: '',
     tone: 'cyan',
-    status: 'Deployed — URL needed',
+    status: 'Deployed',
 
     description:
       'A student performance predictor with pass/fail classification, expected marks, grade and intuitive risk visualizations.',
@@ -238,8 +238,8 @@ export const projects = [
       },
     ],
 
-    github: '',
-    demo: '',
+    github: 'https://github.com/hissainikhalid-oss/student_prediction',
+    demo: 'https://student-prediction-5y3w.onrender.com/',
   },
 
   {
@@ -251,7 +251,7 @@ export const projects = [
 
     image: '',
     tone: 'orange',
-    status: 'Project work',
+    status: 'Deployed',
 
     description:
       'A data-driven system exploring supply-chain delays, operational risk and prediction pipelines.',
@@ -291,8 +291,8 @@ export const projects = [
       },
     ],
 
-    github: '',
-    demo: '',
+    github: 'https://github.com/hissainikhalid-oss/axlero-data-analyst-team48',
+    demo: 'https://supplyprescript-v2u9.onrender.com/',
   },
 
   {
@@ -343,9 +343,9 @@ export const projects = [
       },
     ],
 
-    github: '',
+    github: 'https://github.com/hissainikhalid-oss/customer-churn-project',
     demo: 'https://customer-churn-project-59zk.onrender.com/',
-  },,
+  },
 
   {
     id: 'metricmind',
@@ -400,7 +400,7 @@ export const projects = [
       },
     ],
 
-    github: '',
+    github: 'https://github.com/hissainikhalid-oss/MetricMind',
     demo: 'https://metricmind-1-22km.onrender.com/',
   },
 ];
