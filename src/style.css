@@ -2579,3 +2579,98 @@ a.contact-method:hover {
   .certificates-page .tabbed { padding: 14px; }
   .section-mini { align-items: flex-start; }
 }
+
+
+/* =========================================================
+   26. SUBTLE MOTION POLISH
+   ========================================================= */
+
+/* Scroll reveals: elements enter once, without shifting the layout. */
+.motion-ready {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity .62s cubic-bezier(.2,.7,.2,1), transform .62s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.motion-ready.motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.projects-grid .project-card:nth-child(2),
+.skills-grid .skill-card:nth-child(2),
+.cert-grid .cert-card:nth-child(2) { transition-delay: .07s; }
+.projects-grid .project-card:nth-child(3),
+.skills-grid .skill-card:nth-child(3),
+.cert-grid .cert-card:nth-child(3) { transition-delay: .14s; }
+.projects-grid .project-card:nth-child(4),
+.skills-grid .skill-card:nth-child(4),
+.cert-grid .cert-card:nth-child(4) { transition-delay: .07s; }
+.projects-grid .project-card:nth-child(5),
+.skills-grid .skill-card:nth-child(5),
+.cert-grid .cert-card:nth-child(5) { transition-delay: .14s; }
+.projects-grid .project-card:nth-child(6),
+.skills-grid .skill-card:nth-child(6),
+.cert-grid .cert-card:nth-child(6) { transition-delay: .21s; }
+
+/* Hero copy enters with a short, staggered introduction. */
+.hero-copy > * {
+  animation: hero-enter .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: .06s; }
+.hero-copy > *:nth-child(3) { animation-delay: .12s; }
+.hero-copy > *:nth-child(4) { animation-delay: .18s; }
+.hero-copy > *:nth-child(5) { animation-delay: .24s; }
+.hero-copy > *:nth-child(6) { animation-delay: .3s; }
+.hero-copy > *:nth-child(7) { animation-delay: .36s; }
+@keyframes hero-enter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Small interaction cues: responsive, tactile, and deliberately restrained. */
+.btn, .contact-button, .text-link, .back-link, .next-project button,
+.header-actions .social-small, .footer button {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.btn:hover, .contact-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px #007fff45;
+}
+.btn:active, .contact-button:active { transform: translateY(0) scale(.985); }
+.text-link:hover, .next-project button:hover, .footer button:hover {
+  color: #a4e6ff;
+  transform: translateX(3px);
+}
+.back-link:hover { border-color: #36baff; transform: translateX(-2px); }
+.project-card .project-glyph, .skill-icon, .cert-icon {
+  transition: transform .3s ease, filter .3s ease;
+}
+.project-card:hover .project-glyph { transform: translateY(-4px) rotate(-4deg) scale(1.04); }
+.skill-card:hover .skill-icon, .cert-card:hover .cert-icon {
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 0 10px #13baff55);
+}
+.project-visual::before {
+  transition: opacity .35s ease, transform .5s ease;
+}
+.project-card:hover .project-visual::before {
+  opacity: .8;
+  transform: scale(1.035);
+}
+.contact-panel .contact-symbol {
+  animation: symbol-breathe 4.5s ease-in-out infinite;
+}
+@keyframes symbol-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready, .hero-copy > *, .contact-panel .contact-symbol {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}

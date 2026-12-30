@@ -14,6 +14,19 @@ function App(){
  const [certFilter,setCertFilter]=useState('All');
  const [copied,setCopied]=useState(false);
  useEffect(()=>{function onHash(){setRoute(location.hash.replace('#/','')||'home');setMenu(false);window.scrollTo({top:0,behavior:'instant'})};window.addEventListener('hashchange',onHash);return ()=>window.removeEventListener('hashchange',onHash)},[]);
+ useEffect(()=>{
+  const selector='.section-head, .project-card, .skill-card, .timeline-item, .page-head, .cert-card, .contact-method, .about-photo, .about-copy, .callout, .info-card, .contact-panel, .project-detail-hero, .wide-visual, .detail-grid, .next-project';
+  const targets=document.querySelectorAll(selector);
+  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('motion-visible'));return}
+  targets.forEach(el=>el.classList.add('motion-ready'));
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('motion-visible');observer.unobserve(entry.target)}
+   });
+  },{threshold:0.12,rootMargin:'0px 0px -36px 0px'});
+  targets.forEach(el=>observer.observe(el));
+  return ()=>observer.disconnect();
+ },[route]);
  const go=(s)=>{location.hash='/'+s; if(route===s) window.scrollTo({top:0,behavior:'smooth'})};
  const project=route.startsWith('project/')?projects.find(p=>p.id===route.split('/')[1]):null;
  const categories=['All',...new Set(projects.map(p=>p.label.split(' / ')[0]))];
