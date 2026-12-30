@@ -1,6 +1,6 @@
 import React, {useEffect,useMemo,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowRight,ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, Menu, X, Search, ChevronLeft, ExternalLink, Layers, Award, GraduationCap, BriefcaseBusiness, Code2, Sparkles, ShieldCheck, Cpu, Database, Zap, FileText, Filter, CircleCheck, Copy} from 'lucide-react';
+import {ArrowRight,ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, Menu, X, Search, ChevronLeft, ExternalLink, Layers, Award, GraduationCap, BriefcaseBusiness, Code2, Sparkles, ShieldCheck, Cpu, Database, Zap, FileText, Filter, CircleCheck, Copy, Image as ImageIcon} from 'lucide-react';
 import {profile,skills,projects,experiences,certificates,courses,achievements} from './data';
 import './style.css';
 const nav = [['home','Home'],['about','About'],['projects','Projects'],['experience','Experience'],['certifications','Certificates'],['contact','Contact']];
