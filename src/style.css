@@ -2835,9 +2835,13 @@ body.intro-lock { overflow: hidden; }
 .project-detail-hero.motion-ready {transform:translateY(26px)}
 .project-detail-hero.motion-visible {transform:none}
 @media (prefers-reduced-motion:reduce) {
- .opening-scene {animation:none;opacity:0;visibility:hidden}
- .opening-grid,.opening-ring,.opening-core,.opening-bottom,.opening-line,.opening-progress i {animation:none!important}
+ /* Keep the branded intro visible, but render it as a calm static title card. */
+ .opening-scene {animation:opening-scene-out .45s ease 3.15s forwards}
+ .opening-grid,.opening-ring,.opening-core,.opening-bottom,.opening-line,.opening-progress i {animation:none!important;transition:none!important}
+ .opening-line {width:min(280px,60vw)}
+ .opening-progress i {transform:scaleX(1)}
  .opening-scene,.opening-scene * {transition:none!important}
+ /* Respect reduced-motion preferences for scroll reveals: content remains immediately visible. */
  .projects-showcase .section-head,.projects-showcase .project-card,.skills-showcase .section-head,.skills-showcase .skill-card,.journey-showcase .section-head,.journey-showcase .timeline-item,.about-grid .about-photo,.about-grid .about-copy,.contact-grid .contact-panel,.contact-grid .contact-method,.callout,.project-detail-hero {opacity:1!important;transform:none!important}
 }
 @media (max-width:600px) {
