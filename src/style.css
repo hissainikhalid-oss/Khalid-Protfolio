@@ -1084,7 +1084,9 @@ a {
 }
 
 .wide-visual {
-  min-height: 360px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
   border: 1px solid #345072;
   border-radius: 18px;
   position: relative;
@@ -1093,6 +1095,25 @@ a {
   align-items: center;
   justify-content: center;
   gap: 42px;
+}
+
+/* Keep the full 16:9 composition visible on project detail pages. */
+.wide-visual.has-video .project-cover-video {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Trim the generator mark from the lower-right edge of the source footage. */
+.wide-visual.has-video::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 10%;
+  height: 13%;
+  pointer-events: none;
+  background: linear-gradient(135deg, transparent 0%, #07111d 72%);
 }
 
 .wide-visual .project-glyph {
@@ -1728,7 +1749,8 @@ a {
   }
 
   .wide-visual {
-    min-height: 290px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
     gap: 18px;
     padding: 15px;
   }
