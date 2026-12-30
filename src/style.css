@@ -2674,3 +2674,39 @@ a.contact-method:hover {
     will-change: auto;
   }
 }
+
+
+/* =========================================================
+   27. INTERACTIVE FINISHING MOTION
+   ========================================================= */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 1200;
+  pointer-events: none; background: transparent;
+}
+.scroll-progress > span {
+  display: block; width: 100%; height: 100%; transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #087dff, #16d8ff 72%, #a2f3ff);
+  box-shadow: 0 0 12px #16c8ff99; will-change: transform;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(330px circle at var(--pointer-x, 50vw) var(--pointer-y, 35vh), #168fff0d, transparent 72%);
+  }
+}
+.project-card { position: relative; isolation: isolate; }
+.project-card:hover { animation: card-edge-glow 2.4s ease-in-out infinite alternate; }
+@keyframes card-edge-glow {
+  from { box-shadow: 0 18px 42px #001b3c70, 0 0 0 1px #168fd833; }
+  to { box-shadow: 0 18px 42px #001b3c88, 0 0 18px #12bfff35, 0 0 0 1px #39c8ff70; }
+}
+.portrait-halo { animation: portrait-halo-breathe 5.5s ease-in-out infinite; }
+@keyframes portrait-halo-breathe {
+  0%, 100% { opacity: .62; transform: scale(.98); }
+  50% { opacity: .9; transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover, .portrait-halo { animation: none !important; }
+  .scroll-progress > span { transition: none !important; }
+}
