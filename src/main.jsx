@@ -34,69 +34,17 @@ function App(){
  </div>
 }
 function LoopingProjectVideo({src}) {
- const videos = useRef([]);
- const activeRef = useRef(0);
- const fadingRef = useRef(false);
- const [active, setActive] = useState(0);
- const [fading, setFading] = useState(false);
-
- const startNextLoop = () => {
-  if (fadingRef.current) return;
-  const current = videos.current[activeRef.current];
-  const nextIndex = 1 - activeRef.current;
-  const next = videos.current[nextIndex];
-  if (!current || !next || !Number.isFinite(current.duration)) return;
-  const fadeWindow = Math.min(0.85, Math.max(0.45, current.duration * 0.12));
-  if (current.duration - current.currentTime > fadeWindow && !current.ended) return;
-
-  fadingRef.current = true;
-  next.currentTime = 0;
-  const playback = next.play();
-  if (playback && typeof playback.then === 'function') {
-   playback.then(() => {
-    setFading(true);
-   }).catch(() => {
-    fadingRef.current = false;
-    setFading(false);
-   });
-  } else {
-   setFading(true);
-  }
- };
-
- const finishCrossfade = (incomingIndex) => {
-  if (!fadingRef.current || incomingIndex === activeRef.current) return;
-  const outgoing = videos.current[activeRef.current];
-  if (outgoing) {
-   outgoing.pause();
-   outgoing.currentTime = 0;
-  }
-  activeRef.current = incomingIndex;
-  setActive(incomingIndex);
-  fadingRef.current = false;
-  setFading(false);
- };
-
- return <>{[0, 1].map(index => {
-  const isActive = index === active;
-  const videoClass = isActive
-   ? (fading ? 'is-fading-out' : 'is-active')
-   : (fading ? 'is-fading-in' : '');
-  return <video
-   key={index}
-   ref={element => { videos.current[index] = element; }}
-   className={`project-cover-video ${videoClass}`}
-   src={src}
-   autoPlay={index === 0}
-   muted
-   playsInline
-   preload="auto"
-   aria-hidden="true"
-   onTimeUpdate={index === active ? startNextLoop : undefined}
-   onEnded={index === active ? startNextLoop : undefined}
-   onTransitionEnd={index !== active ? () => finishCrossfade(index) : undefined}
-  />;
- })}</>;
+ return <video
+  key={src}
+  className="project-cover-video is-active"
+  src={src}
+  autoPlay
+  loop
+  muted
+  playsInline
+  preload="auto"
+  aria-hidden="true"
+ />;
 }
 function ProjectGlyph({p}){const Icon=p.id==='fraudshield'?ShieldCheck:p.id==='ai-code'?Code2:p.id==='supply-chain'?Database:p.id==='edupredict'?GraduationCap:p.id==='pubmed'?Sparkles:p.id==='churn'?Zap:Cpu;return <div className="project-glyph"><Icon strokeWidth={1.2}/></div>}
 function ProjectCard({p,go}){return <button className="project-card" onClick={()=>go('project/'+p.id)}><div className={`project-visual ${p.tone} ${p.video ? 'has-video' : ''}`}>{p.video&&<LoopingProjectVideo src={p.video}/>}<div className="project-number">PROJECT / {p.number}</div><ProjectGlyph p={p}/><div className="visual-corner"><ArrowUpRight size={18}/></div></div><div className="project-card-content"><small>{p.label}</small><h3>{p.name} <ArrowUpRight size={19}/></h3><p>{p.description}</p><div className="tag-list">{p.stack.slice(0,3).map(s=><span className="tag" key={s}>{s}</span>)}</div></div></button>}
