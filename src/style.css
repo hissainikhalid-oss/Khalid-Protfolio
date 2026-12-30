@@ -2268,7 +2268,6 @@ a {
 .project-visual {
   flex-shrink: 0; border-bottom: 1px solid #203d5e;
 }
-.project-visual.has-video::after { display: none; }
 .project-card-content {
   display: flex; flex: 1; flex-direction: column;
   padding: 22px 22px 24px;
