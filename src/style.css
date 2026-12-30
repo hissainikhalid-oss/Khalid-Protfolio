@@ -1097,23 +1097,14 @@ a {
   gap: 42px;
 }
 
-/* Keep the full 16:9 composition visible on project detail pages. */
+/* Crop the lower-right generator watermark while preserving the centered title. */
 .wide-visual.has-video .project-cover-video {
+  width: 125%;
+  height: 125%;
+  left: -8%;
+  top: -2%;
   object-fit: cover;
   object-position: center center;
-}
-
-/* Trim the generator mark from the lower-right edge of the source footage. */
-.wide-visual.has-video::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: 10%;
-  height: 13%;
-  pointer-events: none;
-  background: linear-gradient(135deg, transparent 0%, #07111d 72%);
 }
 
 .wide-visual .project-glyph {
