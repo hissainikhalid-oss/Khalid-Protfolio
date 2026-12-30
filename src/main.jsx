@@ -27,12 +27,38 @@ function App(){
   targets.forEach(el=>observer.observe(el));
   return ()=>observer.disconnect();
  },[route]);
+ useEffect(()=>{
+  const bar=document.querySelector('.scroll-progress > span');
+  let ticking=false;
+  const update=()=>{
+   if(!bar)return;
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   const progress=max>0?window.scrollY/max:0;
+   bar.style.transform='scaleX('+progress+')';
+   ticking=false;
+  };
+  const onScroll=()=>{if(!ticking){window.requestAnimationFrame(update);ticking=true}};
+  update();
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  return ()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll)};
+ },[]);
+ useEffect(()=>{
+  if(!window.matchMedia('(pointer: fine)').matches)return;
+  const onMove=(event)=>{
+   document.documentElement.style.setProperty('--pointer-x',event.clientX+'px');
+   document.documentElement.style.setProperty('--pointer-y',event.clientY+'px');
+  };
+  window.addEventListener('pointermove',onMove,{passive:true});
+  return ()=>window.removeEventListener('pointermove',onMove);
+ },[]);
  const go=(s)=>{location.hash='/'+s; if(route===s) window.scrollTo({top:0,behavior:'smooth'})};
  const project=route.startsWith('project/')?projects.find(p=>p.id===route.split('/')[1]):null;
  const categories=['All',...new Set(projects.map(p=>p.label.split(' / ')[0]))];
  const shown=useMemo(()=>projects.filter(p=>(filter==='All'||p.label.startsWith(filter))&&`${p.name} ${p.description} ${p.stack.join(' ')}`.toLowerCase().includes(search.toLowerCase())),[search,filter]);
  const certCategories=['All',...new Set(certificates.map(c=>c.category))];
  return <div className="site">
+ <div className="scroll-progress" aria-hidden="true"><span/></div>
  <header className="header"><div className="container header-inner"><button className="brand" onClick={()=>go('home')}><Mark/><span className="brand-text">KHALID<span> / DEV</span></span></button><nav className={menu?'nav open':'nav'}>{nav.map(([key,label])=><button key={key} className={(route===key?'active ':'')+'nav-item'} onClick={()=>go(key)}>{label}</button>)}</nav><div className="header-actions"><IconLink href={profile.github} className="social-small"><Github size={18}/></IconLink><button className="contact-button" onClick={()=>go('contact')}>Let's talk <ArrowUpRight size={15}/></button><button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
  {project?<main><div className="container project-detail"><button className="back-link" onClick={()=>go('projects')}><ChevronLeft size={17}/> All projects</button><div className="project-detail-hero"><div className="eyebrow"><span className="tiny-dot"/>{project.label}</div><h1>{project.name}<span className="blue-dot">.</span></h1><p className="lead">{project.description}</p><div className="action-row"><IconLink href={project.demo} className="btn primary">Live demo <ExternalLink size={17}/></IconLink><IconLink href={project.github} className="btn secondary"><Github size={18}/> Source code</IconLink></div></div><div className={`wide-visual project-${project.id} ${project.tone} ${project.video ? 'has-video' : ''}`}>{project.video&&<LoopingProjectVideo src={project.video}/>}<ProjectGlyph p={project}/><div><span className="visual-meta">SELECTED WORK / {project.number}</span><strong>{project.name}</strong></div></div><div className="detail-grid"><article><h2>Overview</h2><p>{project.long}</p><h2>The challenge</h2><p>{project.challenge}</p><h2>My contribution</h2><p>{project.contribution}</p><h2>Core features</h2><div className="feature-list">{project.features.map(f=><div key={f}><CircleCheck size={17}/>{f}</div>)}</div></article><aside><div className="detail-side"><h3>Project details</h3><div className="side-label">STATUS</div><div className="status-text">{project.status}</div><div className="side-label">TECH STACK</div><div className="tag-list">{project.stack.map(s=><span className="tag" key={s}>{s}</span>)}</div>{project.metrics.length>0&&<><div className="side-label">HIGHLIGHTS</div>{project.metrics.map(m=><div className="side-metric" key={m.label}><span>{m.label}</span><strong>{m.value}</strong></div>)}</>}</div></aside></div><div className="next-project"><span>CONTINUE EXPLORING</span><button onClick={()=>go('project/'+projects[(projects.findIndex(p=>p.id===project.id)+1)%projects.length].id)}>{projects[(projects.findIndex(p=>p.id===project.id)+1)%projects.length].name} <ArrowRight/></button></div></div></main>:
  <main>
