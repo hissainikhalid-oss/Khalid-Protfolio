@@ -8,6 +8,13 @@ function IconLink({href,children,className='',download=false}){return href?<a cl
 function Mark(){return <div className="mark">KH<span>.</span></div>}
 function App(){
  const [route,setRoute]=useState(location.hash.replace('#/','')||'home');
+ const [introActive,setIntroActive]=useState(true);
+ useEffect(()=>{
+  document.body.classList.add('intro-lock');
+  const finish=()=>{setIntroActive(false);document.body.classList.remove('intro-lock')};
+  const timer=window.setTimeout(finish,3600);
+  return ()=>{window.clearTimeout(timer);document.body.classList.remove('intro-lock')};
+ },[]);
  const [menu,setMenu]=useState(false);
  const [search,setSearch]=useState('');
  const [filter,setFilter]=useState('All');
@@ -15,7 +22,7 @@ function App(){
  const [copied,setCopied]=useState(false);
  useEffect(()=>{function onHash(){setRoute(location.hash.replace('#/','')||'home');setMenu(false);window.scrollTo({top:0,behavior:'instant'})};window.addEventListener('hashchange',onHash);return ()=>window.removeEventListener('hashchange',onHash)},[]);
  useEffect(()=>{
-  const selector='.section-head, .project-card, .skill-card, .timeline-item, .page-head, .cert-card, .contact-method, .about-photo, .about-copy, .callout, .info-card, .contact-panel, .project-detail-hero, .wide-visual, .detail-grid, .next-project';
+  const selector='.section-head, .projects-showcase, .skills-showcase, .journey-showcase, .project-card, .skill-card, .timeline-item, .page-head, .cert-card, .contact-method, .about-photo, .about-copy, .about-grid, .callout, .info-card, .contact-panel, .contact-grid, .project-detail-hero, .wide-visual, .detail-grid, .next-project';
   const targets=document.querySelectorAll(selector);
   if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('motion-visible'));return}
   targets.forEach(el=>el.classList.add('motion-ready'));
@@ -76,6 +83,7 @@ function App(){
  const shown=useMemo(()=>projects.filter(p=>(filter==='All'||p.label.startsWith(filter))&&`${p.name} ${p.description} ${p.stack.join(' ')}`.toLowerCase().includes(search.toLowerCase())),[search,filter]);
  const certCategories=['All',...new Set(certificates.map(c=>c.category))];
  return <div className="site">
+ {introActive&&<OpeningScene onFinish={()=>{setIntroActive(false);document.body.classList.remove('intro-lock')}}/>}
  <div className="scroll-progress" aria-hidden="true"><span/></div>
  <header className="header"><div className="container header-inner"><button className="brand" onClick={()=>go('home')}><Mark/><span className="brand-text">KHALID<span> / DEV</span></span></button><nav className={menu?'nav open':'nav'}>{nav.map(([key,label])=><button key={key} className={(route===key?'active ':'')+'nav-item'} onClick={()=>go(key)}>{label}</button>)}</nav><div className="header-actions"><IconLink href={profile.github} className="social-small"><Github size={18}/></IconLink><button className="contact-button" onClick={()=>go('contact')}>Let's talk <ArrowUpRight size={15}/></button><button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
  {project?<main><div className="container project-detail"><button className="back-link" onClick={()=>go('projects')}><ChevronLeft size={17}/> All projects</button><div className="project-detail-hero"><div className="eyebrow"><span className="tiny-dot"/>{project.label}</div><h1>{project.name}<span className="blue-dot">.</span></h1><p className="lead">{project.description}</p><div className="action-row"><IconLink href={project.demo} className="btn primary">Live demo <ExternalLink size={17}/></IconLink><IconLink href={project.github} className="btn secondary"><Github size={18}/> Source code</IconLink></div></div><div className={`wide-visual project-${project.id} ${project.tone} ${project.video ? 'has-video' : ''}`}>{project.video&&<LoopingProjectVideo src={project.video}/>}<ProjectGlyph p={project}/><div><span className="visual-meta">SELECTED WORK / {project.number}</span><strong>{project.name}</strong></div></div><div className="detail-grid"><article><h2>Overview</h2><p>{project.long}</p><h2>The challenge</h2><p>{project.challenge}</p><h2>My contribution</h2><p>{project.contribution}</p><h2>Core features</h2><div className="feature-list">{project.features.map(f=><div key={f}><CircleCheck size={17}/>{f}</div>)}</div></article><aside><div className="detail-side"><h3>Project details</h3><div className="side-label">STATUS</div><div className="status-text">{project.status}</div><div className="side-label">TECH STACK</div><div className="tag-list">{project.stack.map(s=><span className="tag" key={s}>{s}</span>)}</div>{project.metrics.length>0&&<><div className="side-label">HIGHLIGHTS</div>{project.metrics.map(m=><div className="side-metric" key={m.label}><span>{m.label}</span><strong>{m.value}</strong></div>)}</>}</div></aside></div><div className="next-project"><span>CONTINUE EXPLORING</span><button onClick={()=>go('project/'+projects[(projects.findIndex(p=>p.id===project.id)+1)%projects.length].id)}>{projects[(projects.findIndex(p=>p.id===project.id)+1)%projects.length].name} <ArrowRight/></button></div></div></main>:
@@ -90,6 +98,7 @@ function App(){
  <footer className="footer"><div className="container footer-inner"><div><Mark/><p>Building intelligent things, one project at a time.</p></div><div><span>© {new Date().getFullYear()} {profile.shortName}</span><button onClick={()=>go('home')}>Back to top ↑</button></div></div></footer>
  </div>
 }
+function OpeningScene({onFinish}){return <div className="opening-scene" role="status" aria-label="Opening portfolio introduction"><div className="opening-grid"/><div className="opening-ring opening-ring-a"/><div className="opening-ring opening-ring-b"/><div className="opening-core"><div className="opening-monogram">KH<span>.</span></div><div className="opening-line"/><p>SYED MOHAMMED KHALID HUSSAINI</p><strong>AI / ML ENGINEER <i>·</i> DATA ANALYST</strong></div><div className="opening-bottom"><span>INITIALIZING PORTFOLIO</span><div className="opening-progress"><i/></div><button onClick={onFinish}>Skip intro <ArrowRight size={14}/></button></div><div className="opening-corner">PORTFOLIO / 2026</div></div>}
 function LoopingProjectVideo({src}) {
  return <video
   key={src}
