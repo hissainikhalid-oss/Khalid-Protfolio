@@ -845,15 +845,16 @@ a {
 ========================================================= */
 
 .timeline {
-  max-width: 850px;
+  max-width: 1120px;
 }
 
 .timeline-item {
   position: relative;
   display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 35px;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(220px, 300px);
+  gap: 25px;
   padding-bottom: 29px;
+  align-items: stretch;
 }
 
 .timeline-item::before {
@@ -2668,7 +2669,7 @@ a.contact-method:hover {
 @media (max-width: 1050px) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-card h3 { font-size: 18px; }
-  .timeline-item { grid-template-columns: 140px minmax(0, 1fr); gap: 32px; }
+  .timeline-item { grid-template-columns: 140px minmax(0, 1fr) minmax(190px, 250px); gap: 20px; }
   .timeline-item::before { left: 159px; }
   .timeline-point { left: 153px; }
 }
@@ -2683,9 +2684,11 @@ a.contact-method:hover {
   .project-card h3 { font-size: 16px; min-height: 0; }
   .project-card p { font-size: 11px; }
   .project-visual { aspect-ratio: 16 / 9; height: auto; }
-  .timeline-item { grid-template-columns: 100px minmax(0, 1fr); gap: 25px; }
+  .timeline-item { grid-template-columns: 100px minmax(0, 1fr); gap: 18px; }
   .timeline-item::before { left: 111px; }
   .timeline-point { left: 105px; }
+  .timeline-photo { grid-column: 2; min-height: 160px; }
+  .timeline-photo img,.timeline-photo-placeholder { min-height: 160px; }
   .about-grid { gap: 32px; }
   .about-photo { min-height: 350px; }
   .page { padding-top: 58px; }
@@ -2701,6 +2704,8 @@ a.contact-method:hover {
   .timeline-item::before { left: 6px; }
   .timeline-point { left: 0; }
   .timeline-date { text-align: left; padding: 0; }
+  .timeline-photo { grid-column: 1; min-height: 170px; }
+  .timeline-photo img,.timeline-photo-placeholder { min-height: 170px; }
   .about-photo { min-height: 330px; }
   .about-facts { grid-template-columns: 1fr; }
   .section-head h2 { font-size: 30px; }
@@ -2976,4 +2981,71 @@ body.intro-lock { overflow: hidden; }
  .opening-ring {width:88vw}.opening-ring-b {width:62vw}
  .opening-core p {letter-spacing:.16em;padding:0 20px}
  .opening-bottom {bottom:8%}
+}
+
+/* Photo slots aligned with each experience / education timeline entry. */
+.timeline-photo {
+  min-width: 0;
+  min-height: 190px;
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid #294766;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #0d1a2c, #102a46 58%, #0a1423);
+  box-shadow: inset 0 0 35px #2d9be50b;
+}
+.timeline-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  transition: transform .45s ease, filter .45s ease;
+}
+.timeline-photo:hover img { transform: scale(1.035); filter: saturate(1.08); }
+.timeline-photo-placeholder {
+  min-height: 190px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.timeline-photo-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed #4a83b866;
+  border-radius: 8px;
+  z-index: -1;
+}
+.timeline-photo-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #3b91d966;
+  border-radius: 15px;
+  color: #75caff;
+  background: #1b4b762e;
+}
+.timeline-photo-placeholder strong {
+  color: #d6eaff;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.timeline-photo-placeholder span {
+  color: #91b2d2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.timeline-photo-placeholder small {
+  color: #5c9bcf;
+  font-size: 9px;
+  letter-spacing: 1.5px;
 }
